@@ -13,12 +13,26 @@
 </head>
 
 <body>
-    <!-- <h1 style="margin-top: 10; font-size: 35.2px">Sitemap</h1><br> -->
-    <h1>Sitemap</h1>
-    
-    <p>
-        (The formatting on this page is a work in progress...)
-        <!--TODO: fix formatting here! -->
-    </p>
-<main style="font-size: 18px; word-spacing: 0.5em; text-decoration: none;">
+<main>
+
+    <div class='container'>
+
+        <div id="sidebar" class="sidebar">
+
+            <script>
+            fetch('/sidebar.html')
+                .then(res => res.text())
+                .then(html => {
+                document.getElementById('sidebar').innerHTML = html;
+                });
+            </script>
+
+        </div>
+        
+
+        <div class='main'>
+
+            <h1>Sitemap</h1>
+
+            <div style="font-size: 18px; word-spacing: 0.5em; text-decoration: none;">
 

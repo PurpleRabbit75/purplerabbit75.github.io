@@ -13,14 +13,33 @@
 </head>
 
 <body>
-    <!-- <h1 style="margin-top: 10; font-size: 35.2px">Sitemap</h1><br> -->
-    <h1>Sitemap</h1>
+<main>
+
+    <div class='container'>
+
+        <div id="sidebar" class="sidebar">
+
+            <script>
+            fetch('/sidebar.html')
+                .then(res => res.text())
+                .then(html => {
+                document.getElementById('sidebar').innerHTML = html;
+                });
+            </script>
+
+        </div>
+        
+
+        <div class='main'>
+
+            <h1>Sitemap</h1>
     
-    <p>
-        (The formatting on this page is a work in progress...)
-        <!--TODO: fix formatting here! -->
-    </p>
-<main style="font-size: 18px; word-spacing: 0.5em; text-decoration: none;">
+            <p>
+                (The formatting on this page is a work in progress...)
+                <!--TODO: fix formatting here! -->
+            </p>
+
+            <div style="font-size: 18px; word-spacing: 0.5em; text-decoration: none;">
 
 	<a href="/../">..</a><br>
 	├── <a href="/../404.html">404.html</a><br>
@@ -91,11 +110,16 @@
 	&nbsp;&nbsp;&nbsp; ├── <a href="/../template/sidebar.html">sidebar.html</a><br>
 	&nbsp;&nbsp;&nbsp; └── <a href="/../template/template.zip">template.zip</a><br>
 
-	</main>
+</div>
+</div>
+</div>
+    </main>
     <p class="VERSION">
 		 tree v2.2.1 © 1996 - 2024 by Steve Baker and Thomas Moore <br>
 		 HTML output hacked and copyleft © 1998 by Francesc Rocher <br>
 		 JSON output hacked and copyleft © 2014 by Florian Sesser <br>
 		 Charsets / OS/2 support © 2001 by Kyosuke Tokoro
 	</p>
+
+    <footer><a href="http://jeffhuang.com/designed_to_last/"> This page is designed to last</a>.</footer>
 </body>
