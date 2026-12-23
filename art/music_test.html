@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Sheet Music</title>
+</head>
+<body>
+  <div id="osmd-container"></div>
+
+  <!-- OSMD from a CDN, pinned to major version 2 -->
+  <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@2/build/opensheetmusicdisplay.min.js"></script>
+  <script>
+    const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay("osmd-container", {
+      autoResize: true,   // re-lays out the score when the window resizes
+      backend: "svg",
+      drawTitle: true
+    });
+
+    osmd.load("https://raw.githubusercontent.com/PurpleRabbit75/music/main/Kyrie%20Eleison.mxl")   // path relative to this page
+      .then(() => osmd.render())
+      .catch(err => console.error("Could not load score:", err));
+  </script>
+</body>
+</html>
