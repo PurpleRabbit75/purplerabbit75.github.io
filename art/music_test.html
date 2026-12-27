@@ -7,18 +7,38 @@
 <body>
   <div id="osmd-container"></div>
 
-  <!-- OSMD from a CDN, pinned to major version 2 -->
+  <!-- List available scores in the console (test code) -->
+  <script type="module">
+    try {
+      const response = await fetch("https://api.github.com/repos/PurpleRabbit75/music/contents/");
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+
+      const scores = await response.json();
+      for (const score of scores) {
+        console.log(`${score.name}: ${score.download_url}`);
+      }
+    } catch (err) {
+      console.error("Could not list scores:", err);
+    }
+  </script>
+
+  <!-- Fetch Open Sheet Music Display (OSMD) code from a content delivery network. Pinned to major version 2 -->
   <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@2/build/opensheetmusicdisplay.min.js"></script>
+
+  
   <script>
     const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay("osmd-container", {
       autoResize: true,   // re-lays out the score when the window resizes
       backend: "svg",
       drawTitle: true
     });
-
-    osmd.load("https://raw.githubusercontent.com/PurpleRabbit75/music/main/Kyrie%20Eleison.mxl")   // path relative to this page
+    
+    // Load and render a score
+    osmd.load("https://raw.githubusercontent.com/PurpleRabbit75/music/main/Kyrie%20Eleison.mxl")   
       .then(() => osmd.render())
       .catch(err => console.error("Could not load score:", err));
   </script>
+
+
 </body>
 </html>
