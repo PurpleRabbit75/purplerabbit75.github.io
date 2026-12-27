@@ -1,5 +1,5 @@
 /* Set global color variables */
-@import url(./formatting/fonts/fonts.css);
+@import url(./fonts/fonts.css);
 
 :root {
 	--back-color: rgb(25, 25, 25);
