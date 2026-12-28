@@ -81,9 +81,9 @@
 						drawTitle: true
 						});
 
-						// Fetch the list of scores from the GitHub repository
+						// Fetch the list of scores from the mxls folder of the GitHub repository
 						try {
-						const response = await fetch("https://api.github.com/repos/PurpleRabbit75/music/contents/");
+						const response = await fetch("https://api.github.com/repos/PurpleRabbit75/music/contents/mxls?ref=main");
 						if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
 						
 						// Parse the response and filter for .mxl files
