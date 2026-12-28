@@ -33,12 +33,9 @@
 				
 					<h1>Music</h1>
 
-					<!-- <h2>Projects, Musings, and Other Such Nonsense</h2> -->
-					<p>Updated 2026-06-13</p>
+					<p>Updated 2026-12-27</p>
+					<br>
 
-					<p>
-						This page is a work in progress. It will eventually store my music compositions. Check back soon for updates!
-					</p>
 
 					<p>
 						A public archive of my past and present musical work is available <a href="https://github.com/PurpleRabbit75/music"> here</a>.
@@ -48,24 +45,28 @@
 					<p>
 						To the best of my knowledge, either the music available here is my own, or I have obtained the appropriate permissions to use it. 
 						If I am in error about this and have committed any sort of copyright violation, intentionally or not, please contact me immediately 
-						at: n44ykegg8 [at] mozmail.com
+						at: n44ykegg8 [at] mozmail [dot] com.
 					</p>
 
 					<p>
-						Future updates: OpenSheetMusic support! See <a href="https://opensheetmusicdisplay.org/">opensheetmusicdisplay.org</a>. A prototype rendering of a few scores is visible below:
+						These scores are .mxl files rendered by <a href="https://opensheetmusicdisplay.org/">opensheetmusicdisplay.org</a>. 
+						They were originally written in <a href="https://musescore.org/">MuseScore</a>, and the associated .mscz files are
+						available in the GitHub repository linked above for download.
 					</p>
 
+
 					<!-- Add some more whitespace -->
-					<br><br><br><br><br><br><br><br><br><br><br>
+					<br><br>
 
 
 
 
+					<!-- This list element is the list of clickable score links, which is populated by the JavaScript below -->
+					<ul id="links", style="list-style: none; background-color: rgb(35, 35, 35); border: 1px solid rgb(116, 3, 245); padding: 20px"></ul>
+					<br>
 
-					<ul id="links"></ul>
 
-
-
+					<!-- This div contains the score, which is rendered by the JavaScript below -->
 					<div id="osmd-container" style="background-color: white; padding: 20px; border: 1px solid #333;"></div>
 
 
@@ -73,20 +74,24 @@
 					<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@2/build/opensheetmusicdisplay.min.js"></script>
 
 					<script type="module">
+						// Make the osmd container the home for the music display
 						const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay("osmd-container", {
 						autoResize: true,
 						backend: "svg",
 						drawTitle: true
 						});
 
+						// Fetch the list of scores from the GitHub repository
 						try {
 						const response = await fetch("https://api.github.com/repos/PurpleRabbit75/music/contents/");
 						if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-
+						
+						// Parse the response and filter for .mxl files
 						const scores = await response.json();
 						const mxlScores = scores.filter(score => score.name.endsWith(".mxl"));
 						if (mxlScores.length === 0) throw new Error("No .mxl scores found");
-
+						
+						// Populate the list of clickable score links
 						const list = document.getElementById("links");
 						for (const score of mxlScores) {
 							const li = document.createElement("li");
@@ -101,11 +106,13 @@
 							list.append(li);
 						}
 
+						// Render the first score by default
 						await showScore(mxlScores[0]);
 						} catch (err) {
 						console.error("Could not list scores:", err);
 						}
 
+						// Function to render a score when a link is clicked
 						async function showScore(score) {
 						try {
 							await osmd.load(score.download_url);
@@ -117,6 +124,21 @@
 
 
 					</script>
+
+					<br><br><br>
+					<p>
+						If the score above is not visible, it may be an issue with the GitHub API, which limits unauthenticated IP addresses
+						from submitting more than 60 requests per hour. This site uses the public GitHub
+						API without any authentication to fetch the list of available score files in my GitHub repo. You can determine if this
+						is the issue by checking the browser console and looking for a 403 from GitHub. To resolve this issue,
+						try disconnecting your VPN or other proxy, cycle your IP address, or wait an hour for the limit to reset. If you are 
+						still having issues, please contact me at the email address above. 
+					</p>
+
+					<p>
+						As always, feel free to download this page and mess around with the code as you please!
+					</p>
+
 
 
 
@@ -140,8 +162,6 @@
 
 			</div>
 
-
-		<footer><a href="http://jeffhuang.com/designed_to_last/"> This page is designed to last</a>.</footer>
 
 		</main>
 	</body>
